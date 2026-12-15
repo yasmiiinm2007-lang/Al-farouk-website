@@ -1,0 +1,108 @@
+:root {
+  --main: #087078;
+  --dark: #12304a;
+  --light: #e9f5fd;
+}
+
+html { scroll-behavior: smooth; }
+body { color: var(--dark); }
+section { padding: 70px 0; scroll-margin-top: 80px; }
+h1 { font-weight: 800; font-size: clamp(34px, 6vw, 52px); }
+h1 span { color: var(--main); }
+h2 { font-weight: 700; }
+.light-bg { background: var(--light); }
+.dark-bg { background: var(--dark); color: white; }
+
+/* الخط الصغير فوق العنوان */
+.line::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: var(--main);
+  margin-bottom: 12px;
+}
+
+/* الهيدر */
+header.shadow-on { box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08); }
+.logo { display: flex; align-items: center; gap: 10px; color: var(--dark); text-decoration: none; font-size: 20px; }
+nav { display: flex; justify-content: space-between; gap: 24px; }
+nav a { color: var(--dark); text-decoration: none; font-size: 14px; font-weight: 600; }
+nav a.active { color: var(--main); }
+
+/* الأزرار */
+.btn { border-radius: 30px; font-weight: 600; padding: 10px 22px; }
+.btn-main { background: var(--main); color: white; }
+.btn-main:hover { background: var(--dark); color: white; }
+.btn-outline { border: 1px solid var(--dark); background: white; color: var(--dark); }
+.btn-outline:hover { background: var(--dark); color: white; }
+
+/* رسمة أول سيكشن */
+.hero-art { width: 100%; max-width: 440px; }
+.flow { animation: move 1s linear infinite; }
+@keyframes move {
+  to { stroke-dashoffset: -12; }
+}
+
+/* About */
+.icon-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+/* Services */
+.service-card {
+  background: white;
+  border-top: 4px solid var(--main);
+  border-radius: 14px;
+  padding: 28px 12px;
+  height: 100%;
+  transition: 0.3s;
+}
+.service-card:hover { transform: translateY(-6px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); }
+.service-card h3, .why-card h3 { font-size: 17px; font-weight: 700; }
+.service-card p, .why-card p { font-size: 14px; margin: 0; }
+
+/* Tender Process */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 24px 12px; }
+.step { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+.step b {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--main);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+.step.current b { background: var(--dark); transform: scale(1.2); }
+
+/* Why */
+.why-card { background: #1c4060; border-radius: 14px; padding: 24px; height: 100%; }
+.why-card h3 { color: #7fe0e6; }
+
+/* Contact */
+form { border-radius: 16px; padding: 22px; }
+.form-control { margin-bottom: 12px; }
+#successMessage { color: var(--main); text-align: center; margin: 10px 0 0; }
+
+/* Footer */
+footer { background: #0b2236; color: white; padding: 28px 0; }
+
+/* الظهور مع السكرول */
+.reveal { opacity: 0; translate: 0 40px; transition: opacity 0.8s, translate 0.8s; }
+.reveal.show { opacity: 1; translate: 0 0; }
+
+/* الموبايل */
+@media (max-width: 991px) {
+  nav { width: 100%; gap: 0; }
+  section { padding: 45px 0; }
+}
